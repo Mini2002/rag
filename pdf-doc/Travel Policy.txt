@@ -1,0 +1,54 @@
+TRAVEL POLICY
+FICTIONAL SAMPLE DOCUMENT - FOR EMBEDDING / RAG TESTING ONLY
+Version 1.0 | Not a real company policy
+
+OVERVIEW
+This is an invented, self-contained reference document for experimenting with semantic search, chunking, vector databases, and retrieval evaluation. All amounts, limits, names, and rules are fabricated.
+
+1. PURPOSE AND SCOPE
+This sample travel policy covers business trips, booking, approvals, reimbursements, and traveler safety. Personal vacations are outside its scope.
+
+2. TRIP JUSTIFICATION
+Employees should confirm that a business trip is necessary and that a virtual meeting is not a reasonable alternative. A short business purpose is recorded with the request.
+
+3. DOMESTIC TRAVEL APPROVAL
+Domestic business travel requires reporting-manager approval before tickets or hotels are booked. Trips without prior approval may be rejected for reimbursement.
+
+4. INTERNATIONAL TRAVEL APPROVAL
+International business travel requires director approval at least 14 calendar days before departure. The traveler must also confirm visa, passport, and insurance requirements.
+
+5. BOOKING CHANNELS
+Flights and hotels should be booked through the approved corporate travel portal whenever available. Employees should choose reasonable routes and fares.
+
+6. FLIGHT CLASS
+Economy class is the default for flights under six hours. Business class requires written department-head approval, regardless of traveler seniority.
+
+7. RAIL AND GROUND TRANSPORT
+Standard rail and app-based taxi fares for business travel are reimbursable with receipts. Premium car rentals require advance approval.
+
+8. DOMESTIC HOTEL LIMITS
+Domestic hotel reimbursement is capped at INR 6,000 per night including applicable room taxes. Higher rates require advance written exception approval.
+
+9. INTERNATIONAL ACCOMMODATION
+International hotel limits depend on the destination city and are listed in the travel portal. Employees should obtain approval if no compliant option is available.
+
+10. MEALS AND INCIDENTALS
+Domestic meals may be reimbursed up to INR 1,200 per day against itemized receipts. Alcohol and entertainment expenses are not reimbursable.
+
+11. TRAVEL ADVANCES
+Employees may request an advance for trips longer than three days. Any unused advance must be returned when the expense claim is settled.
+
+12. EXPENSE SUBMISSION
+Expense claims must be submitted within 15 calendar days after returning. Receipts and the approved travel request should be attached.
+
+13. CHANGES AND CANCELLATIONS
+Travelers should notify the travel desk promptly when plans change. Nonrefundable costs caused by personal changes may not be reimbursed.
+
+14. SAFETY AND EMERGENCIES
+Travelers should share an emergency contact and follow destination safety guidance. For a serious incident, contact the local emergency services and corporate travel desk.
+
+15. EXAMPLES
+Example A: A domestic hotel costing INR 7,500 needs an exception before booking. Example B: A trip to Singapore needs director approval 14 days ahead. Example C: A claim filed 20 days after return is late and may require justification.
+
+QUICK REFERENCE
+For questions about exceptions, employees should consult the relevant approval section above. These examples are for software testing, not real employment decisions.
