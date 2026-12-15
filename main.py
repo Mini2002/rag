@@ -10,10 +10,12 @@ load_dotenv()
 
 
 # read the pdf 
-# read = PdfReader("pdf-doc/Travel Policy.txt")
+reader = PdfReader("pdf-doc/2612.17319v1.pdf")
+full_text = "\n".join([page.extract_text() for page in reader.pages])
 
-with open("pdf-doc/Travel Policy.txt","r",encoding="utf-8") as f:
-    full_text = f.read()
+
+# with open("pdf-doc/Travel Policy.txt","r",encoding="utf-8") as f:
+#     full_text = f.read()
 
 chunks = [full_text[i:i+500] for i in range(0,len(full_text),400)]
 
@@ -22,7 +24,7 @@ embedder = SentenceTransformer("all-MiniLM-L6-v2" , token=False)
 chunk_embeddings = embedder.encode(chunks)
 
 # query = "can i get a business class flight ticket ?"
-query ="I feel sad what should i do?"
+query ="What is 'thinking collapse' in On-Policy Self-Distillation (OPSD), and how do the authors explain why it happens using cognitive neuroscience?"
 query_embedding = embedder.encode([query])[0]
 
 
@@ -47,18 +49,21 @@ completion = client.chat.completions.create(
       {
         "role":"system",
         "content":"""
-          You are a strict office policy assistant. Answer the question using ONLY facts 
-        explicitly stated in the provided Policy Context. Do NOT add outside assumptions, 
+          You are a strict research assistant. Answer the question using ONLY facts 
+        explicitly stated in the provided in Context. Do NOT add outside assumptions, 
         extra steps, required document formats, or examples that are not in the text. 
         Keep your answer concise and cite the section number.
           """
       },
       {
         "role": "user",
-        "content": f"You are a office policy assistant you need to answer to the query {query} the employee asks based on this {context} only nothing other than this."
+        "content": f"You are an assistant you need to answer to the query {query} the user asks based on this {context} only nothing other than this."
       },
     ],
-    temperature=1,
+    temperature=0,
 )
 
 print(completion.choices[0].message.content)
+
+# while True:
+#     question = input("YOU:").strip()
