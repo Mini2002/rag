@@ -9,21 +9,26 @@ client = OpenAI(
     api_key = os.getenv("API_KEY")
 )
 
+messages = []
+
 while True:
     user = input("You: ")
     if user.lower() in ["bye","quit","stop","byee"]:
         break
+    messages.append(
+        {
+            "role":"user",
+            "content":user
+        }
+    )
     completion = client.chat.completions.create(
         model = os.getenv("MODEL_2"),
-        messages = [
-            { "role":"system",
-            "content":"You are a store assistant"
-            },
-            {"role":"user",
-            "content": user
-            }
-        ]
+        messages = messages
     )
+    messages.append({
+        "role":"assistant",
+        "content":completion.choices[0].message.content
+    })
     response = completion.choices[0].message.content
     print(response)
 
