@@ -1,6 +1,8 @@
 import os
+import json
 from openai import OpenAI
 from dotenv import load_dotenv
+from tools import Tools,Function_map
 
 load_dotenv()
 
@@ -9,12 +11,8 @@ client = OpenAI(
     api_key = os.getenv("GROQ_API_KEY")
 )
 
-messages = [
-    {
-        "role":"system",
-        "content":"You are a store assistant. The ones you will interact with are customers. Do you tell them anything apart from our store even if you know it but be polite and friendly to everyone."
-    }
-]
+messages = []
+
 
 while True:
     user = input("You: ")
@@ -28,12 +26,35 @@ while True:
     )
     completion = client.chat.completions.create(
         model = os.getenv("MODEL_3"),
-        messages = messages
+        messages = messages,
+        tools=Tools
     )
+    
+    msg = completion.choices[0].message
+
+    if msg.tool_calls:
+        messages.append(msg)
+
+        for i in msg.tool_calls:
+            func_name = i.function.name
+            func_args = json.loads(i.function.arguments or "{}")
+
+            fn = Function_map[func_name]
+            result = fn(**func_args)
+
+            messages.append({
+                "role":"tool",
+                "tool_call_id":i.id,
+                "content":str(result)
+            })
+        second = client.chat.completions.create(
+            model = os.getenv("MODEL_3"),
+            messages = messages
+        )
+        msg = second.choices[0].message
+
     messages.append({
         "role":"assistant",
-        "content":completion.choices[0].message.content
+        "content":msg.content
     })
-    response = completion.choices[0].message.content
-    print(response)
-
+    print(msg.content)
