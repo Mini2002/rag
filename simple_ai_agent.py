@@ -32,7 +32,11 @@ while True:
     
     msg = completion.choices[0].message
 
-    if msg.tool_calls:
+    max_steps = 3
+    steps =0
+
+    while msg.tool_calls and steps < max_steps:
+        steps +=1
         messages.append(msg)
 
         for i in msg.tool_calls:
@@ -49,7 +53,8 @@ while True:
             })
         second = client.chat.completions.create(
             model = os.getenv("MODEL_3"),
-            messages = messages
+            messages = messages,
+            tools=Tools
         )
         msg = second.choices[0].message
 
