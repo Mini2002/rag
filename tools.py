@@ -1,6 +1,7 @@
 from datetime import datetime
 from tavily import TavilyClient
 import os
+import requests
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -22,6 +23,12 @@ def get_current_time():
 
 
 # weather based n city function
+
+def get_current_weather(cityname:str):
+    key = os.getenv("OPEN_WEATHER_API_KEY")
+    url = f"https://api.openweathermap.org/data/2.5/weather?q={cityname}&appid={key}"
+    response = requests.get(url)
+    return response.json()
 
 
 # TOOLS=[{},{},{}]
@@ -54,11 +61,29 @@ Tools=[
                 "required": ["query"]
             }
         }
+    },
+    {
+        "type":"function",
+        "function":{
+            "name":"get_current_weather",
+            "description":"Returns the weather of the city",
+            "parameters":{
+                "type":"object",
+                "properties":{
+                    "cityname":{
+                        "type":"string",
+                        "description":"The city name for which we need the weather information on"
+                    }
+                },
+                "required": ["cityname"]
+            }
+        }
     }
 
 ]
 
 Function_map={
     "get_current_time":get_current_time,
-    "web_search":web_search
+    "web_search":web_search,
+    "get_current_weather":get_current_weather
 }
