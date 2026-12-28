@@ -29,6 +29,7 @@ while True:
         messages = messages,
         tools=Tools
     )
+    # print(str(completion))
     
     msg = completion.choices[0].message
 
@@ -41,10 +42,13 @@ while True:
 
         for i in msg.tool_calls:
             func_name = i.function.name
-            func_args = json.loads(i.function.arguments or "{}")
+            try:
 
-            fn = Function_map[func_name]
-            result = fn(**func_args)
+                func_args = json.loads(i.function.arguments or "{}")
+                fn = Function_map[func_name]
+                result = fn(**func_args)
+            except Exception as e:
+                result = f"Error while loading the function call{func_name} {e}"
 
             messages.append({
                 "role":"tool",
@@ -57,6 +61,15 @@ while True:
             tools=Tools
         )
         msg = second.choices[0].message
+
+    else:
+        fallback_message = "Sorry I could not complete all task within the llm call limit"
+        messages.append({
+            "role":"assistant",
+            "content":fallback_message
+        })
+        print(fallback_message)
+        continue
 
     messages.append({
         "role":"assistant",
