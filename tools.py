@@ -22,8 +22,11 @@ def get_current_time():
     return datetime.now().strftime("%I:%M %p, %A, %B %d, %Y")
 
 
-# weather based n city function
+def get_user_city():
+    return "Kolkata"
 
+
+# weather based on city function
 def get_current_weather(cityname:str):
     key = os.getenv("OPEN_WEATHER_API_KEY")
     url = f"https://api.openweathermap.org/data/2.5/weather?q={cityname}&appid={key}"
@@ -78,6 +81,17 @@ Tools=[
                 "required": ["cityname"]
             }
         }
+    },
+    {
+        "type":"function",
+        "function":{
+            "name":"get_user_city",
+            "description":"Returns the city in which user lives. Use this when user ask my city or home",
+            "parameters":{
+                "type":"object",
+                "properties":{}
+            }
+        }
     }
 
 ]
@@ -85,5 +99,6 @@ Tools=[
 Function_map={
     "get_current_time":get_current_time,
     "web_search":web_search,
-    "get_current_weather":get_current_weather
+    "get_current_weather":get_current_weather,
+    "get_user_city":get_user_city
 }
