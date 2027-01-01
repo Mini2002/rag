@@ -14,7 +14,6 @@ client = OpenAI(
 
 messages = []
 
-
 while True:
     user = input("You: ")
     if user.lower() in ["bye","quit","stop","byee"]:
@@ -28,8 +27,10 @@ while True:
     completion = client.chat.completions.create(
         model = os.getenv("MODEL_3"),
         messages = messages,
-        tools=Tools
+        tools=Tools,
+        stream=True
     )
+
     # print(str(completion))
     
     msg = completion.choices[0].message
@@ -87,8 +88,6 @@ while True:
         })
         print(fallback_message)
         continue
-
-
 
     messages.append({
         "role":"assistant",
